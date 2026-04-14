@@ -30,3 +30,15 @@ resource "aws_subnet" "public" {
     Name = "${var.name_prefix}-${random_pet.suffix.id}-public-subnet"
   }
 }
+
+resource "aws_security_group" "instance" {
+  name        = "${var.name_prefix}-${random_pet.suffix.id}-sg"
+  description = "Security group for EC2 instance (egress only)."
+  vpc_id      = aws_vpc.this.id
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
